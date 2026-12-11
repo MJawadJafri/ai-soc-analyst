@@ -1,1 +1,53 @@
-# ai-soc-analyst
+# AI SOC Analyst
+
+An AI system that helps security teams handle phishing emails and security
+alerts: it classifies phishing emails, triages alerts by severity, maps them
+to MITRE ATT&CK techniques, and writes incident reports — with a Flask
+dashboard for the analyst.
+
+## Problem
+
+SOC (Security Operations Centre) analysts face thousands of alerts and
+suspicious emails every day. Most are noise; the real attacks hide inside.
+Manual triage is slow, and alert fatigue means genuine incidents get missed.
+This project builds an AI assistant that does the first pass: classify,
+prioritise, explain, and report — so the analyst spends time on real threats.
+
+## What it does (5 parts)
+
+1. **Phishing classifier** — fine-tuned small model (QLoRA) on phishing emails.
+2. **Alert triage** — severity scoring, deduplication, prioritisation queue.
+3. **RAG over MITRE ATT&CK** — maps each alert to ATT&CK techniques for context.
+4. **Incident report generator** — LLM writes a structured report per incident.
+5. **Flask dashboard** — triage queue, confidence scores, reports, metrics.
+
+## Tech stack
+
+Python, Hugging Face Transformers, QLoRA (Unsloth) on Google Colab GPU,
+scikit-learn (baselines), FAISS/ChromaDB (RAG vector store), Flask,
+MITRE ATT&CK STIX data.
+
+## Datasets
+
+- Kaggle phishing-email dataset (baseline + classifier training)
+- PhishTank (phishing URLs)
+- Enron spam / Nazario phishing corpus
+- CIC-IDS2017 (network alerts for triage testing)
+- MITRE ATT&CK enterprise STIX (techniques, tactics, mitigations)
+
+## Baseline results (Week 1)
+
+TF-IDF (1–2 grams, 20,000 features) + Logistic Regression, stratified
+80/10/10 split (seed 42), evaluated on the validation set only.
+Test set stays untouched until final evaluation.
+
+| Metric    | Score |
+|-----------|-------|
+| Precision | 0.987   |
+| Recall    | 0.9923   |
+| F1        | 0.9896   |
+| ROC-AUC   | 0.999   |
+
+## Status
+
+Work in progress — Week 1: setup, data, baseline.
