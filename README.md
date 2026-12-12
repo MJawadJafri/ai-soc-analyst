@@ -51,3 +51,7 @@ Test set stays untouched until final evaluation.
 ## Status
 
 Work in progress — Week 1: setup, data, baseline.
+
+Phishing emails asli emails se chhoti hoti hain (median 389 vs 779 characters).
+Dataset mein URLs aur punctuation nahi hai, is liye model sirf alfaz use karta hai.
+Class balance qareeb qareeb barabar hai (52% phishing, 48% asli).
