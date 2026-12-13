@@ -55,3 +55,8 @@ Work in progress — Week 1: setup, data, baseline.
 Phishing emails asli emails se chhoti hoti hain (median 389 vs 779 characters).
 Dataset mein URLs aur punctuation nahi hai, is liye model sirf alfaz use karta hai.
 Class balance qareeb qareeb barabar hai (52% phishing, 48% asli).
+
+
+Top phishing words CNN newsletter links hain, top legit words Enron/python-dev hain — dataset source bias rakhta hai.
+Model alfaz se source pehchanta hai, is liye validation score asal duniya se uncha hai.
+Agla step: doosre dataset par test kar ke dekhna ke model wahan bhi chalta hai ya nahi.
