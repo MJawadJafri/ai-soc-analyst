@@ -60,3 +60,17 @@ Class balance qareeb qareeb barabar hai (52% phishing, 48% asli).
 Top phishing words CNN newsletter links hain, top legit words Enron/python-dev hain — dataset source bias rakhta hai.
 Model alfaz se source pehchanta hai, is liye validation score asal duniya se uncha hai.
 Agla step: doosre dataset par test kar ke dekhna ke model wahan bhi chalta hai ya nahi.
+
+## Day 4 — XGBoost baseline vs Logistic Regression
+
+| Model | Precision | Recall | F1 | ROC-AUC |
+|---|---|---|---|---|
+| Logistic Regression (Day 1) | 0.987 | 0.9923 | 0.9896 | 0.999 |
+| XGBoost (Day 4) | 0.9736 | 0.9916 | 0.9825 | 0.9983 |
+
+Confusion matrix (XGBoost): [[3808, 115], [36, 4249]]
+
+### Findings
+- Logistic Regression beat XGBoost on the same TF-IDF features and split. On sparse text data, a simple linear model can outperform tree-based models.
+- The F1 gap is small, but XGBoost produced about double the false alarms (115 vs 56 legitimate emails flagged as phishing). In a SOC, false alarms cost analyst time, so this difference matters.
+- The 36 missed phishing emails looked like legitimate newsletters (parcel delivery notices, bank alerts, workshop announcements, non-English text), which is why the model let them through.
