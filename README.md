@@ -74,3 +74,12 @@ Confusion matrix (XGBoost): [[3808, 115], [36, 4249]]
 - Logistic Regression beat XGBoost on the same TF-IDF features and split. On sparse text data, a simple linear model can outperform tree-based models.
 - The F1 gap is small, but XGBoost produced about double the false alarms (115 vs 56 legitimate emails flagged as phishing). In a SOC, false alarms cost analyst time, so this difference matters.
 - The 36 missed phishing emails looked like legitimate newsletters (parcel delivery notices, bank alerts, workshop announcements, non-English text), which is why the model let them through.
+
+## Datasets
+
+| Dataset | Source | Size | Use |
+|---|---|---|---|
+| Phishing emails | Kaggle | 82,078 emails | Train/validation/test for phishing classification |
+| MITRE ATT&CK Enterprise | mitre-attack GitHub | enterprise-attack.json | Week 3 RAG knowledge base for alert triage |
+| PhishTank | phishtank.org | Pending (registration disabled) | Verified phishing URLs for cross-dataset test |
+| CIC-IDS2017 | University of New Brunswick | Sample only | Network intrusion data for later experiments |
