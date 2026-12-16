@@ -83,3 +83,5 @@ Confusion matrix (XGBoost): [[3808, 115], [36, 4249]]
 | MITRE ATT&CK Enterprise | mitre-attack GitHub | enterprise-attack.json | Week 3 RAG knowledge base for alert triage |
 | PhishTank | phishtank.org | Pending (registration disabled) | Verified phishing URLs for cross-dataset test |
 | CIC-IDS2017 | University of New Brunswick | Sample only | Network intrusion data for later experiments |
+
+ Day 6: word-length check on train split only; 95th percentile ~624 tokens (est.), so max_len=512 chosen for Week 2 fine-tuning. Test set untouched.
