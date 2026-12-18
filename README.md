@@ -87,3 +87,9 @@ Confusion matrix (XGBoost): [[3808, 115], [36, 4249]]
  Day 6: word-length check on train split only; 95th percentile ~624 tokens (est.), so max_len=512 chosen for Week 2 fine-tuning. Test set untouched.
 
  Week 1 summary: Logistic Regression F1 0.9896 beat XGBoost F1 0.9825 with half the false alarms (56 vs 115). Dataset source bias found — CNN links lean phishing, Enron leans legitimate — so scores are inflated. max_len=512 chosen for Week 2 fine-tuning. Test set untouched.
+
+ Week 2 — DistilBERT fine-tuning
+Fine-tuned DistilBERT (max_len 512, 1 epoch, Colab T4) on the same train/validation split (seed 42).
+Validation: precision 0.9914, recall 0.9950, F1 0.9932, ROC-AUC 0.9996.
+Confusion matrix: [[2513, 24], [14, 2782]] — false alarms 24 vs Logistic Regression 56.
+Note: dataset source bias ki wajah se scores inflated ho sakte hain; cross-dataset test baad mein planned hai. Test set untouched until Week 5.
