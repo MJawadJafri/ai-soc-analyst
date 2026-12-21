@@ -88,8 +88,9 @@ Confusion matrix (XGBoost): [[3808, 115], [36, 4249]]
 
  Week 1 summary: Logistic Regression F1 0.9896 beat XGBoost F1 0.9825 with half the false alarms (56 vs 115). Dataset source bias found — CNN links lean phishing, Enron leans legitimate — so scores are inflated. max_len=512 chosen for Week 2 fine-tuning. Test set untouched.
 
- Week 2 — DistilBERT fine-tuning
-Fine-tuned DistilBERT (max_len 512, 1 epoch, Colab T4) on the same train/validation split (seed 42).
+Week 2 — DistilBERT fine-tuning
+Fine-tuned DistilBERT (max_len 512, 1 epoch, Colab T4) on the train split (65,662 emails).
+Validation file used in this run: 5,333 emails (2,537 legit, 2,796 phishing) — this is smaller than the Week 1 validation split (8,208), so the comparison below is indicative, not same-set. Re-checking the split files is the next step before claiming a same-set comparison.
 Validation: precision 0.9914, recall 0.9950, F1 0.9932, ROC-AUC 0.9996.
-Confusion matrix: [[2513, 24], [14, 2782]] — false alarms 24 vs Logistic Regression 56.
-Note: dataset source bias ki wajah se scores inflated ho sakte hain; cross-dataset test baad mein planned hai. Test set untouched until Week 5.
+Confusion matrix: [[2513, 24], [14, 2782]] — 24 false alarms on 2,537 legit emails (0.95%), vs Logistic Regression 56 on 3,923 legit emails (1.43%) in Week 1.
+Note: dataset source bias may inflate scores; cross-dataset test planned. Test set untouched until Week 5.
